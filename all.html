@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background-image: url("bg10.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #todo-app {
+      width: 500px;
+      min-height: 360px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+    }
+
+    #heading {
+      color: rgb(255, 68, 0);
+      text-shadow: 2px 2px 5px black;
+      margin-bottom: 20px;
+    }
+
+    .input-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    #input {
+      width: 70%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    #input:focus {
+      border-color: rgb(255, 68, 0);
+    }
+
+    #addbtn {
+      background-color: rgb(255, 68, 0);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    #addbtn:hover {
+      background-color: rgb(230, 50, 0);
+      transform: scale(1.05);
+    }
+
+    #taskheading {
+      color: rgb(255, 68, 0);
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    #list-container {
+      list-style: none;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .task-item {
+      background-color: #f2f2f2;
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .task-item:hover {
+      background-color: #e8e8e8;
+    }
+
+    .delete-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="todo-app">
+    <h1 id="heading">📝 To-Do List</h1>
+    <div class="input-section">
+      <input id="input" placeholder="Enter your task" />
+      <button id="addbtn" onclick="adding()">Add</button>
+    </div>
+
+    <h2 id="taskheading">Your Tasks</h2>
+    <ul id="list-container"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("input");
+    const listContainer = document.getElementById("list-container");
+
+    // Load saved tasks from localStorage 
+    window.onload = function () {
+      const saved = localStorage.getItem("tasks");
+      if (saved) {
+        const tasks = saved.split(","); // split comma-separated tasks
+        tasks.forEach(task => {
+          if (task.trim() !== "") createTask(task);
+        });
+      }
+    };
+
+    // Add new task
+    function adding() {
+      const taskText = input.value.trim();
+      if (taskText === "") {
+        alert("⚠️ Please enter a task!");
+        return;
+      }
+
+      createTask(taskText);
+      saveTasks();
+      input.value = "";
+    }
+
+    // Create task element
+    function createTask(text) {
+      const createlist = document.createElement("li");
+      createlist.className = "task-item";
+      createlist.textContent = text;
+
+      const deletebtn = document.createElement("button");
+      deletebtn.innerText = "✖";
+      deletebtn.className = "delete-btn";
+      deletebtn.onclick = function () {
+        listContainer.removeChild(createlist);
+        saveTasks();
+      };
+
+      createlist.appendChild(deletebtn);
+      listContainer.appendChild(createlist);
+    }
+
+    // Save tasks (comma-separated string)
+    function saveTasks() {
+      const tasks = [];
+      document.querySelectorAll(".task-item").forEach(li => {
+        tasks.push(li.firstChild.textContent);
+      });
+      localStorage.setItem("tasks", tasks.join(",")); 
+    }
+  </script>
+</body>
+</html>
